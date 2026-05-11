@@ -1,0 +1,41 @@
+import mongoose from "mongoose";
+
+const ScrapedJobDetailSchema = new mongoose.Schema(
+  {
+    url: {
+      type: String,
+      required: true,
+      index: true,
+      unique: true,
+    },
+
+    title: {
+      type: String,
+      required: true,
+    },
+
+    rawContent: {
+      type: Array, // [{ tag, text, links }]
+      required: true,
+    },
+
+    isProcessed: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+
+    aiProcessedAt: Date,
+    aiFailedAt: Date,
+    aiError: String,
+
+    scrapedAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.models.ScrapedJobDetail ||
+  mongoose.model("ScrapedJobDetail", ScrapedJobDetailSchema);
